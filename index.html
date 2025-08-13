@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diabetes Care Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Diabetes Care Assistant</h1>
+      </header>
+
+      <nav>
+        <div class="tab active" data-tab="home">Home</div>
+        <div class="tab" data-tab="medicine">Medicine Reminder</div>
+        <div class="tab" data-tab="test">Test Reminder</div>
+        <div class="tab" data-tab="view">View Reminders</div>
+      </nav>
+
+      <main>
+        <!-- Home Section -->
+        <section id="home" class="tab-content active">
+          <div class="welcome-card">
+            <h2>Welcome to Your Diabetes Care Assistant</h2>
+            <p>Manage your medicine and test reminders in one place</p>
+            <div class="feature-cards">
+              <div class="feature-card" onclick="activateTab('medicine')">
+                <i class="fas fa-pills"></i>
+                <h3>Medicine Reminders</h3>
+                <p>Schedule your daily medications</p>
+              </div>
+              <div class="feature-card" onclick="activateTab('test')">
+                <i class="fas fa-vial"></i>
+                <h3>Test Reminders</h3>
+                <p>Never miss your monthly tests</p>
+              </div>
+              <div class="feature-card" onclick="activateTab('view')">
+                <i class="fas fa-calendar-check"></i>
+                <h3>View Schedule</h3>
+                <p>Check all your upcoming reminders</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Medicine Reminder Section -->
+        <section id="medicine" class="tab-content">
+          <h2>Add Medicine Reminder</h2>
+          <form id="medicine-form">
+            <div class="form-group">
+              <label for="medicine-name">Medicine Name:</label>
+              <input type="text" id="medicine-name" required />
+            </div>
+
+            <div class="form-group">
+              <label>Reminder Times:</label>
+              <div class="time-slots">
+                <div class="time-slot">
+                  <input type="checkbox" id="morning" class="time-checkbox" />
+                  <label for="morning">Morning</label>
+                  <input type="time" id="morning-time" value="08:00" />
+                </div>
+                <div class="time-slot">
+                  <input type="checkbox" id="afternoon" class="time-checkbox" />
+                  <label for="afternoon">Afternoon</label>
+                  <input type="time" id="afternoon-time" value="14:00" />
+                </div>
+                <div class="time-slot">
+                  <input type="checkbox" id="evening" class="time-checkbox" />
+                  <label for="evening">Evening</label>
+                  <input type="time" id="evening-time" value="20:00" />
+                </div>
+                <div class="time-slot">
+                  <input type="checkbox" id="custom" class="time-checkbox" />
+                  <label for="custom">Custom</label>
+                  <input type="time" id="custom-time" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              Add Medicine Reminder
+            </button>
+          </form>
+        </section>
+
+        <!-- Test Reminder Section -->
+        <section id="test" class="tab-content">
+          <h2>Add Test Reminder</h2>
+          <form id="test-form">
+            <div class="form-group">
+              <label for="test-name">Test Name:</label>
+              <input type="text" id="test-name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="test-date">Date:</label>
+              <input type="date" id="test-date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="test-time">Time:</label>
+              <input type="time" id="test-time" required />
+            </div>
+
+            <button type="submit" class="btn-primary">Add Test Reminder</button>
+          </form>
+        </section>
+
+        <!-- View Reminders Section -->
+        <section id="view" class="tab-content">
+          <h2>Your Reminders</h2>
+          <div class="reminder-tabs">
+            <div class="reminder-tab active" data-reminder-tab="medicines">
+              Medicines
+            </div>
+            <div class="reminder-tab" data-reminder-tab="tests">Tests</div>
+          </div>
+
+          <div id="medicines-list" class="reminder-content active">
+            <h3>Medicine Reminders</h3>
+            <div class="reminders-container" id="medicine-reminders">
+              <!-- Medicine reminders will be displayed here -->
+            </div>
+          </div>
+
+          <div id="tests-list" class="reminder-content">
+            <h3>Test Reminders</h3>
+            <div class="reminders-container" id="test-reminders">
+              <!-- Test reminders will be displayed here -->
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2023 Diabetes Care Assistant</p>
+      </footer>
+    </div>
+
+    <!-- Audio element for notification sound with fallback sources -->
+    <audio id="notification-sound" preload="auto">
+      <!-- Primary source (online) -->
+      <source
+        src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3"
+        type="audio/mpeg"
+      />
+      <!-- Fallback to local file if available -->
+      <source src="notification.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
